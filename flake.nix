@@ -1,5 +1,5 @@
 {
-  description = "One-Command Portable NixOS Flake with LazyVim";
+  description = "Flakes.nix";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
@@ -8,7 +8,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # 1. Fetch the official LazyVim starter template automatically
     lazyvim = {
       url = "github:LazyVim/starter";
       flake = false;
@@ -74,7 +73,6 @@
               xdg.configFile."fastfetch/config.jsonc".source = "${self}/dotfiles/fastfetch/config.jsonc";
               xdg.configFile."quickshell" = { source = "${self}/dotfiles/quickshell"; recursive = true; };
 
-              # 2. Place LazyVim into ~/.config/nvim
               xdg.configFile."nvim" = {
                 source = lazyvim;
                 recursive = true;
