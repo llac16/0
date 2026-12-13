@@ -68,10 +68,11 @@
             home-manager.users.${username} = { pkgs, ... }: {
               home.stateVersion = "26.11";
 
-              xdg.configFile."hypr/hyprland.lua".source = "${self}/dotfiles/hypr/hyprland.lua";
-              xdg.configFile."kitty" = { source = "${self}/dotfiles/kitty"; recursive = true; };
-              xdg.configFile."fastfetch/config.jsonc".source = "${self}/dotfiles/fastfetch/config.jsonc";
-              xdg.configFile."quickshell" = { source = "${self}/dotfiles/quickshell"; recursive = true; };
+              xdg.configFile."hypr/hyprland.lua".source = "${self}/dotfolder/dotfiles/hypr/hyprland.lua";
+              xdg.configFile."kitty" = { source = "${self}/dotfolder/dotfiles/kitty"; recursive = true; };
+              xdg.configFile."fastfetch/config.jsonc".source = "${self}/dotfolder/dotfiles/fastfetch/config.jsonc";
+              xdg.configFile."quickshell" = { source = "${self}/dotfolder/dotfiles/quickshell"; recursive = true; };
+              xdg.configFile."rofi/config.rasi".source = "${self}/dotfolder/dotfiles/rofi/config.rasi";
 
               xdg.configFile."nvim" = {
                 source = lazyvim;
@@ -83,4 +84,5 @@
       };
     };
 }
+
 
